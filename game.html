@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Play Atari Breakout and explore a Q-learning reinforcement learning agent.">
+	<title>Project 2: Breakout | Julio Rodas-Rhim</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="game.js" defer></script>
+</head>
+<body>
+	<div class="page game-page">
+		<header class="game-header">
+			<nav class="site-nav" aria-label="Main navigation">
+				<a class="nav-brand" href="index.html">Julio Rodas-Rhim</a>
+				<div class="nav-links">
+					<a class="nav-link" href="index.html">About</a>
+					<a class="nav-link is-current" href="game.html" aria-current="page">Project 2: Breakout</a>
+				</div>
+			</nav>
+			<p class="eyebrow">AI 109 · Project 2</p>
+			<h1>Atari Breakout</h1>
+			<p class="course-title">Clear the bricks, then train a small reinforcement-learning agent to take over the paddle.</p>
+		</header>
+
+		<main class="game-main">
+			<div class="game-layout">
+				<div class="game-column">
+					<div class="scorebar" aria-label="Game statistics">
+						<div class="score-item"><span class="score-label">Score</span><strong class="score-value" id="score-value">0</strong></div>
+						<div class="score-item"><span class="score-label">Lives</span><strong class="score-value" id="lives-value">3</strong></div>
+						<div class="score-item"><span class="score-label">Level</span><strong class="score-value" id="level-value">1</strong></div>
+						<div class="score-item"><span class="score-label">Mode</span><strong class="score-value" id="mode-value">Player</strong></div>
+					</div>
+					<div class="canvas-frame">
+						<canvas id="game-canvas" width="960" height="540" aria-label="Atari Breakout game. Use the left and right arrow keys or A and D to move the paddle."></canvas>
+						<div class="game-overlay" id="game-overlay">
+							<div class="overlay-copy"><strong id="overlay-title">Ready to break out?</strong><span id="overlay-message">Start a game, or train the AI and watch it play.</span></div>
+						</div>
+					</div>
+					<div class="game-controls" aria-label="Game controls">
+						<button class="button" id="start-button" type="button">Start game</button>
+						<button class="button button-secondary" id="pause-button" type="button" disabled>Pause</button>
+						<button class="button button-secondary" id="restart-button" type="button">Restart</button>
+					</div>
+					<p class="status-line" id="game-status" role="status" aria-live="polite">Ready when you are.</p>
+
+					<section class="explanation" aria-labelledby="learning-heading">
+						<h2 id="learning-heading">How the AI learns</h2>
+						<p>The agent uses Q-learning, a reinforcement-learning method that improves through trial and error. It observes a simplified game state, chooses to move left, stay, or move right, then receives a reward: breaking a brick and returning the ball are good; missing the ball is costly. It updates a table of action values after each step and gradually favors actions with better long-term results. Training happens locally in your browser; no data is sent anywhere.</p>
+					</section>
+				</div>
+
+				<aside class="game-sidebar" aria-label="Instructions and AI training">
+					<section class="side-panel" aria-labelledby="instructions-heading">
+						<h2 id="instructions-heading">How to play</h2>
+						<p>Keep the ball in play and clear every brick to advance. The ball speeds up with each level.</p>
+						<ul>
+							<li><span class="key">←</span> <span class="key">→</span> or <span class="key">A</span> <span class="key">D</span> move</li>
+							<li><span class="key">Space</span> start or pause</li>
+							<li>You have three lives. Clear a level to continue.</li>
+						</ul>
+					</section>
+
+					<section class="side-panel" aria-labelledby="ai-heading">
+						<h2 id="ai-heading">AI training lab</h2>
+						<p>Train the paddle with 120 simulated games, then watch its learned policy play. Evaluation uses the same 12 opening trajectories before and after training.</p>
+						<dl class="training-stats">
+							<div><dt>Episodes</dt><dd id="episodes-value">0 / 120</dd></div>
+							<div><dt>Best score</dt><dd id="best-value">0</dd></div>
+							<div><dt>Avg. reward</dt><dd id="reward-value">0.0</dd></div>
+							<div><dt>Q states</dt><dd id="states-value">0</dd></div>
+							<div><dt>Eval avg</dt><dd id="evaluation-score-value">—</dd></div>
+							<div><dt>Return rate</dt><dd id="return-rate-value">—</dd></div>
+							<div><dt>Score change</dt><dd id="improvement-value">—</dd></div>
+						</dl>
+						<progress class="training-progress" id="training-progress" max="120" value="0" aria-label="AI training progress"></progress>
+						<div class="game-controls">
+							<button class="button" id="train-button" type="button">Train AI</button>
+							<button class="button button-secondary" id="watch-button" type="button">Watch AI play</button>
+						</div>
+					</section>
+				</aside>
+			</div>
+		</main>
+		<footer>AI 109 · Julio Rodas-Rhim · Project 2</footer>
+	</div>
+</body>
+</html>

@@ -1,0 +1,481 @@
+:root {
+	color-scheme: light;
+	--ink: #1d2926;
+	--muted: #53635d;
+	--paper: #f5f7f2;
+	--surface: #ffffff;
+	--green: #1f6a53;
+	--green-dark: #164b3c;
+	--lime: #d8e9a6;
+	--line: #dce5de;
+	--soft-green: #eaf1e9;
+	--shadow: 0 18px 44px rgb(22 57 43 / 9%);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	min-width: 320px;
+	margin: 0;
+	background:
+		radial-gradient(ellipse at 92% 8%, rgb(216 233 166 / 32%), transparent 28rem),
+		var(--paper);
+	color: var(--ink);
+	font-family: Arial, Helvetica, sans-serif;
+	line-height: 1.6;
+}
+
+.page {
+	width: min(100% - 2rem, 1000px);
+	margin: 0 auto;
+}
+
+header {
+	padding: 1.25rem 0 3.5rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.site-nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.35rem 0 3.4rem;
+}
+
+.nav-brand,
+.nav-link {
+	text-decoration: none;
+}
+
+.nav-brand {
+	color: var(--ink);
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1rem;
+}
+
+.nav-links {
+	display: flex;
+	align-items: center;
+	gap: 1.4rem;
+}
+
+.nav-link {
+	padding: 0.35rem 0;
+	border-bottom: 2px solid transparent;
+	color: var(--muted);
+	font-size: 0.88rem;
+}
+
+.nav-link:hover,
+.nav-link.is-current {
+	border-color: var(--green);
+	color: var(--green-dark);
+}
+
+.eyebrow {
+	margin: 0 0 0.75rem;
+	color: var(--green);
+	font-size: 0.76rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+	font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+	max-width: 700px;
+	margin: 0;
+	font-size: clamp(2.5rem, 8vw, 5rem);
+	font-weight: 500;
+	line-height: 1.05;
+}
+
+.course-title {
+	margin: 1.25rem 0 0;
+	color: var(--muted);
+	font-size: 1.12rem;
+}
+
+main {
+	padding: 0 0 3rem;
+}
+
+section {
+	padding: 2.25rem 0;
+	border-bottom: 1px solid var(--line);
+}
+
+h2 {
+	margin: 0 0 0.9rem;
+	font-size: 1.65rem;
+	font-weight: 500;
+}
+
+p {
+	max-width: 68ch;
+	margin: 0;
+	color: var(--muted);
+	font-size: 1rem;
+}
+
+.project {
+	padding: 1.2rem 1.35rem;
+	border-left: 3px solid var(--green);
+	background: var(--surface);
+	box-shadow: 0 8px 24px rgb(22 57 43 / 5%);
+}
+
+.project h3 {
+	margin: 0;
+	font-size: 1.15rem;
+}
+
+.project p {
+	margin-top: 0.35rem;
+	font-size: 0.95rem;
+}
+
+a {
+	color: var(--green);
+	font-weight: 700;
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	color: var(--ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 3px solid #96b85b;
+	outline-offset: 4px;
+}
+
+.text-link {
+	display: inline-block;
+	margin-top: 0.85rem;
+	font-size: 0.9rem;
+}
+
+footer {
+	padding: 0 0 2rem;
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
+.game-page {
+	width: min(100% - 2rem, 1120px);
+}
+
+.game-header {
+	padding-bottom: 2.2rem;
+}
+
+.game-header h1 {
+	font-size: clamp(2.4rem, 7vw, 4.5rem);
+}
+
+.game-header .course-title {
+	max-width: 58ch;
+}
+
+.game-main {
+	padding-top: 1.6rem;
+}
+
+.game-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 260px;
+	align-items: start;
+	gap: 1.5rem;
+}
+
+.game-column {
+	min-width: 0;
+}
+
+.scorebar {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin-bottom: 0.65rem;
+	border: 1px solid var(--line);
+	background: var(--surface);
+}
+
+.score-item {
+	padding: 0.65rem 0.8rem;
+	border-right: 1px solid var(--line);
+}
+
+.score-item:last-child {
+	border-right: 0;
+}
+
+.score-label {
+	display: block;
+	color: var(--muted);
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.score-value {
+	display: block;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.25rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.canvas-frame {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid #263d32;
+	background: #10251d;
+	box-shadow: var(--shadow);
+}
+
+#game-canvas {
+	display: block;
+	width: 100%;
+	height: auto;
+	 aspect-ratio: 16 / 9;
+}
+
+.game-overlay {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 1.5rem;
+	background: rgb(10 27 20 / 70%);
+	color: #fff;
+	text-align: center;
+}
+
+.game-overlay[hidden] {
+	display: none;
+}
+
+.overlay-copy {
+	max-width: 25rem;
+}
+
+.overlay-copy strong {
+	display: block;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: clamp(1.7rem, 5vw, 2.8rem);
+	font-weight: 500;
+}
+
+.overlay-copy span {
+	display: block;
+	margin-top: 0.45rem;
+	color: #e0eadf;
+	font-size: 0.9rem;
+}
+
+.game-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+	padding: 0.8rem 0;
+}
+
+.button {
+	min-height: 42px;
+	padding: 0.55rem 0.9rem;
+	border: 1px solid var(--green);
+	border-radius: 3px;
+	background: var(--green);
+	color: #fff;
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.87rem;
+	font-weight: 700;
+}
+
+.button:hover {
+	background: var(--green-dark);
+	color: #fff;
+}
+
+.button-secondary {
+	background: var(--surface);
+	color: var(--green-dark);
+}
+
+.button-secondary:hover {
+	background: var(--soft-green);
+	color: var(--green-dark);
+}
+
+.button:disabled {
+	border-color: #9daaa2;
+	background: #d9e0db;
+	color: #68766e;
+	cursor: not-allowed;
+}
+
+.status-line {
+	min-height: 1.5rem;
+	color: var(--muted);
+	font-size: 0.84rem;
+}
+
+.side-panel {
+	padding: 1.15rem 0;
+	border-top: 3px solid var(--green);
+}
+
+.side-panel + .side-panel {
+	margin-top: 1rem;
+	border-top-width: 1px;
+	border-top-color: var(--line);
+}
+
+.side-panel h2 {
+	margin-bottom: 0.5rem;
+	font-size: 1.32rem;
+}
+
+.side-panel p,
+.side-panel li {
+	font-size: 0.88rem;
+}
+
+.side-panel ul {
+	margin: 0.65rem 0 0;
+	padding-left: 1.2rem;
+	color: var(--muted);
+}
+
+.key {
+	display: inline-block;
+	min-width: 1.55rem;
+	padding: 0.05rem 0.3rem;
+	border: 1px solid #cbd6cc;
+	border-radius: 3px;
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.training-stats {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.75rem;
+	margin: 0.85rem 0 0;
+}
+
+.training-stats div {
+	padding: 0.55rem 0.65rem;
+	background: var(--soft-green);
+}
+
+.training-stats dt {
+	color: var(--muted);
+	font-size: 0.68rem;
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+.training-stats dd {
+	margin: 0.1rem 0 0;
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.2rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.training-progress {
+	width: 100%;
+	height: 7px;
+	margin-top: 0.8rem;
+	accent-color: var(--green);
+}
+
+.explanation {
+	margin-top: 1.25rem;
+	padding: 1.3rem 0;
+	border-top: 1px solid var(--line);
+}
+
+.explanation h2 {
+	margin-bottom: 0.5rem;
+	font-size: 1.35rem;
+}
+
+.explanation p {
+	font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+	.game-layout {
+		grid-template-columns: 1fr;
+		gap: 0;
+	}
+
+	.game-sidebar {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 1.25rem;
+	}
+
+	.game-sidebar .side-panel + .side-panel {
+		margin-top: 0;
+	}
+}
+
+@media (max-width: 480px) {
+	.page,
+	.game-page {
+		width: min(100% - 1.5rem, 1120px);
+	}
+
+	header {
+		padding-top: 0.8rem;
+	}
+
+	.site-nav {
+		align-items: flex-start;
+		padding-bottom: 2.3rem;
+	}
+
+	.nav-links {
+		gap: 0.75rem;
+	}
+
+	.nav-link {
+		font-size: 0.78rem;
+	}
+
+	section {
+		padding: 1.75rem 0;
+	}
+
+	.score-item {
+		padding: 0.55rem 0.45rem;
+	}
+
+	.score-value {
+		font-size: 1.08rem;
+	}
+
+	.game-controls .button {
+		flex: 1 1 42%;
+	}
+
+	.game-sidebar {
+		grid-template-columns: 1fr;
+	}
+}

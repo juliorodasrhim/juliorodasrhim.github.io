@@ -5,141 +5,18 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Julio Rodas-Rhim's AI 109 course website.">
 	<title>Julio Rodas-Rhim | AI 109</title>
-	<style>
-		:root {
-			color-scheme: light;
-			--ink: #1d2926;
-			--muted: #53635d;
-			--paper: #f5f7f2;
-			--surface: #ffffff;
-			--green: #1f6a53;
-			--line: #dce5de;
-		}
-
-		* {
-			box-sizing: border-box;
-		}
-
-		body {
-			margin: 0;
-			background: var(--paper);
-			color: var(--ink);
-			font-family: Georgia, "Times New Roman", serif;
-			line-height: 1.6;
-		}
-
-		.page {
-			width: min(100% - 2rem, 860px);
-			margin: 0 auto;
-		}
-
-		header {
-			padding: clamp(3.5rem, 10vw, 7rem) 0 3rem;
-			border-bottom: 1px solid var(--line);
-		}
-
-		.eyebrow {
-			margin: 0 0 0.75rem;
-			color: var(--green);
-			font-family: Arial, sans-serif;
-			font-size: 0.78rem;
-			font-weight: 700;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
-		}
-
-		h1 {
-			max-width: 700px;
-			margin: 0;
-			font-size: clamp(2.5rem, 8vw, 5rem);
-			font-weight: 500;
-			line-height: 1.05;
-		}
-
-		.course-title {
-			margin: 1.25rem 0 0;
-			color: var(--muted);
-			font-family: Arial, sans-serif;
-			font-size: clamp(1rem, 3vw, 1.25rem);
-		}
-
-		main {
-			padding: 0 0 3rem;
-		}
-
-		section {
-			padding: 2.25rem 0;
-			border-bottom: 1px solid var(--line);
-		}
-
-		h2 {
-			margin: 0 0 0.9rem;
-			font-size: 1.65rem;
-			font-weight: 500;
-		}
-
-		p {
-			max-width: 65ch;
-			margin: 0;
-			color: var(--muted);
-			font-family: Arial, sans-serif;
-			font-size: 1rem;
-		}
-
-		.project {
-			padding: 1.1rem 1.25rem;
-			border-left: 3px solid var(--green);
-			background: var(--surface);
-		}
-
-		.project h3 {
-			margin: 0;
-			font-family: Arial, sans-serif;
-			font-size: 1rem;
-		}
-
-		.project p {
-			margin-top: 0.35rem;
-			font-size: 0.95rem;
-		}
-
-		a {
-			color: var(--green);
-			font-family: Arial, sans-serif;
-			font-weight: 700;
-			text-underline-offset: 0.2em;
-		}
-
-		a:hover {
-			color: var(--ink);
-		}
-
-		a:focus-visible {
-			outline: 3px solid var(--green);
-			outline-offset: 4px;
-		}
-
-		footer {
-			padding: 0 0 2rem;
-			color: var(--muted);
-			font-family: Arial, sans-serif;
-			font-size: 0.85rem;
-		}
-
-		@media (max-width: 480px) {
-			.page {
-				width: min(100% - 1.5rem, 860px);
-			}
-
-			section {
-				padding: 1.75rem 0;
-			}
-		}
-	</style>
+	<link rel="stylesheet" href="style.css">
 </head>
 <body>
 	<div class="page">
 		<header>
+			<nav class="site-nav" aria-label="Main navigation">
+				<a class="nav-brand" href="index.html">Julio Rodas-Rhim</a>
+				<div class="nav-links">
+					<a class="nav-link is-current" href="index.html" aria-current="page">About</a>
+					<a class="nav-link" href="game.html">Project 2: Breakout</a>
+				</div>
+			</nav>
 			<p class="eyebrow">AI 109 · Course Portfolio</p>
 			<h1>Julio Rodas- Rhim</h1>
 			<p class="course-title">AI 109: Enter the World of Artificial Intelligence</p>
@@ -154,8 +31,9 @@
 			<section aria-labelledby="projects-heading">
 				<h2 id="projects-heading">Projects</h2>
 				<article class="project">
-					<h3>Assignment 3: JavaScript Game</h3>
-					<p>Coming Soon</p>
+					<h3>Project 2: Atari Breakout</h3>
+					<p>A playable Breakout game with a Q-learning AI training lab.</p>
+					<a class="text-link" href="game.html">Play the game <span aria-hidden="true">&rarr;</span></a>
 				</article>
 			</section>
 
